@@ -32,7 +32,10 @@ public class EnemyStagger : MonoBehaviour, IDamageable
     [SerializeField, ShowIf("hasShield", true)] private bool doShieldBreak;
     private bool shieldLowered = true;
     public bool HasShield => hasShield;
+    public bool ShieldLowered => shieldLowered || !HasShield;
     [SerializeField] private SpriteRenderer shieldRenderer;
+    public SpriteRenderer ShieldRenderer => shieldRenderer;
+    [SerializeField] private ShatterEffect shieldShatter;
     [SerializeField] private bool stunOnWindup = true;
     [Range(0, 2)]
     [Tooltip("The rate the stagger bar drains. Higher = harder to stagger.")]
@@ -214,9 +217,22 @@ public class EnemyStagger : MonoBehaviour, IDamageable
         if (set && !hasShield) { hasShield = true; doShieldBreak = true; }
         // fully lose the shield if break is true
         if (!set && doShieldBreak) hasShield = false;
-        
-        if (shieldRenderer) shieldRenderer.enabled = set; // enable/disable sprite
+
+        if (!set && shieldShatter) shieldShatter.Play(shieldRenderer, false);
+
+        if (shieldRenderer) HideShield(!set); // enable/disable sprite
         shieldLowered = !set; //set shielded state
+    }
+
+    private bool shieldHidden;
+    public bool ShieldHidden => shieldHidden || ShieldLowered;
+    public void HideShield(bool set = true) // for hiding the shield during animations
+    {
+        // check if shield is already hidden/unhidden
+        if (shieldHidden == set) return;
+
+        if (shieldRenderer) shieldRenderer.enabled = !set; // enable/disable sprite
+        shieldHidden = set;
     }
 
     private void ExitStagger()

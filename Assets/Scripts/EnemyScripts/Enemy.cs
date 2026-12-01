@@ -49,6 +49,7 @@ public class Enemy : MonoBehaviour
     [Header("Stagger")]
     // EDIT (boss): protected for Enemy_Boss
     [SerializeField] protected EnemyStagger stagger;
+    [SerializeField] private SpriteFX shield;
 
     [Header("Sprites & Animation")]
     [SerializeField] private Animator animator;
@@ -791,6 +792,19 @@ public class Enemy : MonoBehaviour
             animator.speed = 1f / currentAttack.WindupDuration;
         else
             animator.speed = 1f;
+
+        // manage shield during anims
+        if (
+            behaviourState == BehaviourState.Attacking |
+            behaviourState == BehaviourState.Spawning |
+            behaviourState == BehaviourState.Dying)
+        {
+            if (!stagger.ShieldHidden) stagger.HideShield(true);
+        }
+        else if (!stagger.ShieldLowered && stagger.ShieldHidden)
+        {
+            stagger.HideShield(false);
+        }
     }
 
     private void HitFX(DamageInfo info, bool immune)
@@ -799,6 +813,7 @@ public class Enemy : MonoBehaviour
         {
             ImmuneHit?.Invoke(this);
             if (immuneFxEmitter) ImmuneFX(info);
+            if (shield && stagger.HasShield) shield.TriggerSpriteFlash();
             if (soundPlayer) soundPlayer.PlaySound(1);
         }
         else
