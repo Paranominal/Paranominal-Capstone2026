@@ -41,6 +41,28 @@ public class SpriteFX : MonoBehaviour
         }
     }
 
+    public void SetOutline(bool set, Color color)
+    {
+        
+        SetOutlineColor(color);
+        float val = 0;
+        if (set) val = 1;
+
+        for (int i = 0; i < spriteRenderers.Length; i++)
+        {
+            materials[i].SetInt("_Outline_State", (int)val);
+            materials[i].SetFloat("_Outline_Thickness", val);
+        }
+    }
+    
+    private void SetOutlineColor(Color color)
+    {
+        for (int i = 0; i < spriteRenderers.Length; i++)
+        {
+            materials[i].SetColor("_Outline_Color", color);
+        }
+    }
+    
     private void SetFlashColor()
     {
         for (int i = 0; i < spriteRenderers.Length; i++)

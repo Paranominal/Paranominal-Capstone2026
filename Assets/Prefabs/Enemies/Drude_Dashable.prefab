@@ -300,6 +300,22 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 3.2
       objectReference: {fileID: 0}
+    - target: {fileID: 3010033924248124476, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010033924248124476, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010033924248124476, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010033924248124476, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3242840789396315087, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: m_Size.x
       value: 1
@@ -353,6 +369,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8028785838250978114}
     - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: shield
+      value: 
+      objectReference: {fileID: 8028785838250978114}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: hasShield
       value: 1
       objectReference: {fileID: 0}
@@ -361,15 +381,43 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: enemySpriteFX
+      value: 
+      objectReference: {fileID: 2587235694748232518}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: shieldShatter
       value: 
       objectReference: {fileID: 3948354827555797635}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: doEnemyOutline
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: shieldRenderer
       value: 
       objectReference: {fileID: 676941793369009237}
     - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: immuneToBullets
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: enemyOutlineColor.g
+      value: 0.85098046
+      objectReference: {fileID: 0}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: enemyOutlineColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: shieldOutlineColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: shieldOutlineColor.g
+      value: 0.8525934
+      objectReference: {fileID: 0}
+    - target: {fileID: 8548854153099920675, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+      propertyPath: shieldOutlineColor.r
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8691216257662951605, guid: f3cbe991208ee324e936889e8572d872, type: 3}
@@ -382,15 +430,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8977637115294892976, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.1376
+      value: 12.29303
       objectReference: {fileID: 0}
     - target: {fileID: 8977637115294892976, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00000039361294
+      value: -0.00000090283146
       objectReference: {fileID: 0}
     - target: {fileID: 8977637115294892976, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -25.500534
+      value: -25.851978
       objectReference: {fileID: 0}
     - target: {fileID: 8977637115294892976, guid: f3cbe991208ee324e936889e8572d872, type: 3}
       propertyPath: m_LocalRotation.w
@@ -441,6 +489,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9e6060fe9bced6b418ce272ee8a1a18f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &2587235694748232518 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8945134412954840129, guid: f3cbe991208ee324e936889e8572d872, type: 3}
+  m_PrefabInstance: {fileID: 6900699296671614727}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e81404dee739164cbe6678afb009512, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
 --- !u!114 &2835387950668179378 stripped

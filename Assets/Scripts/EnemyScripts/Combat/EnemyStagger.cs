@@ -29,6 +29,13 @@ public class EnemyStagger : MonoBehaviour, IDamageable
     public int HitsToStagger => hitsToStagger;
     [SerializeField] private bool immuneToBullets = false;
     [SerializeField] private bool hasShield;
+    [SerializeField, ShowIf("hasShield", true)] private SpriteFX shield;
+    [SerializeField, ShowIf("hasShield", true)] private bool doShieldOutline = true;
+    [SerializeField, ShowIf("hasShield", true)] private bool doEnemyOutline = false;
+    [SerializeField, ShowIf("doEnemyOutline", true)] private SpriteFX enemySpriteFX;
+    [SerializeField, ShowIf("doShieldOutline", true)] private Color shieldOutlineColor = new Color(1,1,1);
+    [SerializeField, ShowIf("doEnemyOutline", true)] private Color enemyOutlineColor = new Color(1,1,1);
+    public SpriteFX Shield => shield;
     [SerializeField, ShowIf("hasShield", true)] private bool doShieldBreak;
     private bool shieldLowered = true;
     public bool HasShield => hasShield;
@@ -217,11 +224,18 @@ public class EnemyStagger : MonoBehaviour, IDamageable
         if (set && !hasShield) { hasShield = true; doShieldBreak = true; }
         // fully lose the shield if break is true
         if (!set && doShieldBreak) hasShield = false;
-
+        // play shatter FX
         if (!set && shieldShatter) shieldShatter.Play(shieldRenderer, false);
-
-        if (shieldRenderer) HideShield(!set); // enable/disable sprite
-        shieldLowered = !set; //set shielded state
+        // control outline appearance
+        if (shield)
+        {
+            if (doShieldOutline) shield.SetOutline(set, shieldOutlineColor);
+            if (doEnemyOutline) enemySpriteFX.SetOutline(set, enemyOutlineColor);
+        }
+        // enable / disable sprite
+        if (shieldRenderer) HideShield(!set);
+        // set state
+        shieldLowered = !set;
     }
 
     private bool shieldHidden;

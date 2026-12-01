@@ -49,7 +49,6 @@ public class Enemy : MonoBehaviour
     [Header("Stagger")]
     // EDIT (boss): protected for Enemy_Boss
     [SerializeField] protected EnemyStagger stagger;
-    [SerializeField] private SpriteFX shield;
 
     [Header("Sprites & Animation")]
     [SerializeField] private Animator animator;
@@ -815,7 +814,7 @@ public class Enemy : MonoBehaviour
         {
             ImmuneHit?.Invoke(this);
             if (immuneFxEmitter) ImmuneFX(info);
-            if (shield && stagger.HasShield) shield.TriggerSpriteFlash();
+            if (stagger.Shield && stagger.HasShield) stagger.Shield.TriggerSpriteFlash();
             if (soundPlayer) soundPlayer.PlaySound(1);
         }
         else
