@@ -322,24 +322,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8283e6e80b2870149bed84f51959e99e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotateEffect
-  rotateLocalXSpeed: 0
-  rotateLocalYSpeed: 0
-  rotateLocalZSpeed: 0
-  rotateWorldXSpeed: 0
-  rotateWorldYSpeed: 25
-  rotateWorldZSpeed: 0
-  floatLocalXAmplitude: 0
-  floatLocalXFrequency: 0
-  floatLocalYAmplitude: 0
-  floatLocalYFrequency: 0
-  floatLocalZAmplitude: 0
-  floatLocalZFrequency: 0
-  floatWorldXAmplitude: 0
-  floatWorldXFrequency: 0
-  floatWorldYAmplitude: 0
-  floatWorldYFrequency: 0
-  floatWorldZAmplitude: 0
-  floatWorldZFrequency: 0
+  doRotate: 1
+  rotationSpeedLocal: {x: 0, y: 0, z: 0}
+  rotationSpeedWorld: {x: 0, y: 0, z: 0}
+  doFloat: 0
+  randomStart: 1
+  floatSpeed: 1
+  floatDirection: {x: 0, y: 0, z: 0}
 --- !u!1 &4197093162170286174
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,10 +656,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2169175314f6d214c927bde8e12a078d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
-  action: {fileID: 255827665077169576}
-  itemName: {fileID: 6884071032359513546}
-  description: {fileID: 5907143231128102568}
-  itemDisplay: {fileID: 2271271945137899092}
+  exitWaitTime: 1
+  pages: []
   cursorLockOnClose: 1
 --- !u!1001 &6919939711273588865
 PrefabInstance:
@@ -706,11 +693,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4184951977389715767, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.002
+      value: 0.016
       objectReference: {fileID: 0}
     - target: {fileID: 4184951977389715767, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.009
+      value: 0.036
       objectReference: {fileID: 0}
     - target: {fileID: 4184951977389715767, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
       propertyPath: m_LocalPosition.z
@@ -747,6 +734,10 @@ PrefabInstance:
     - target: {fileID: 4286057117441558211, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
       propertyPath: m_Layer
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5029768534883613495, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5627556958984099343, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
       propertyPath: m_Name
@@ -802,6 +793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1410915592924959327, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
+    - {fileID: 5029768534883613495, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
     m_RemovedGameObjects:
     - {fileID: 2240312034739525391, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}
     - {fileID: 4309109399875250406, guid: 2925e505df5d06f478cb6afe90e51d62, type: 3}

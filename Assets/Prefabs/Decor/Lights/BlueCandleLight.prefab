@@ -4990,6 +4990,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6809590788821921420}
+  - component: {fileID: 5241861740961010924}
+  - component: {fileID: 4019125371590424730}
   m_Layer: 0
   m_Name: BlueCandleLight
   m_TagString: Untagged
@@ -5016,6 +5018,41 @@ Transform:
   - {fileID: 8920818646934801281}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!135 &5241861740961010924
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6645375228775048505}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.1
+  m_Center: {x: 0, y: 0.03, z: 0}
+--- !u!114 &4019125371590424730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6645375228775048505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3f7b310a23364d4dae279e762532cd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootableTarget
+  destroyOnHit: 1
+  validBulletType: 0
 --- !u!1001 &7896536697109252387
 PrefabInstance:
   m_ObjectHideFlags: 0
