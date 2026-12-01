@@ -795,9 +795,11 @@ public class Enemy : MonoBehaviour
 
         // manage shield during anims
         if (
-            behaviourState == BehaviourState.Attacking |
+            attacking |
             behaviourState == BehaviourState.Spawning |
-            behaviourState == BehaviourState.Dying)
+            behaviourState == BehaviourState.Stunned |
+            behaviourState == BehaviourState.Downed |
+            behaviourState == BehaviourState.Dying )
         {
             if (!stagger.ShieldHidden) stagger.HideShield(true);
         }
