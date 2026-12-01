@@ -18,12 +18,11 @@ public class Enemy_BossMain : Enemy_Boss, IEnemySpawner
     {
         [Tooltip("Attacks usable in this phase. Leave empty to allow every attack. Priority still follows the Attacks list.")]
         public EnemyAttack_Base[] allowedAttacks;
-        [Tooltip("Minions summoned when this phase starts. Ignored on the first phase.")]
-        [Min(0)] public List<Enemy> summonsOnPhaseStart;
-        [Tooltip("Minions summoned when the boss becomes 'Downed'.")]
-        [Min(0)] public List<Enemy> summonsOnDowned;
+        // EDIT (downed-wave): replaces summonsOnPhaseStart
+        [Tooltip("Wave summoned when the boss goes Downed before this phase starts. The boss gets back up once every living minion is dead. Ignored on the first phase.")]
+        public List<Enemy> summonsOnDowned;
         [Tooltip("Minions summoned when the boss naturally recovers from a stagger during this phase.")]
-        [Min(0)] public List<Enemy> summonsOnStaggerRecovery;
+        public List<Enemy> summonsOnStaggerRecovery;
     }
 
     [Header("Boss")]
@@ -63,6 +62,7 @@ public class Enemy_BossMain : Enemy_Boss, IEnemySpawner
     private int currentPhase;
     private bool endingStaggerForPhase;     // ignores the OnStaggerEnd fired by our own phase-change ForceEndStagger
     // private readonly List<Enemy> minions = new List<Enemy>();
+    private readonly List<Enemy> activeSummons = new List<Enemy>();
 
     // EDIT (boss-autolink): Subs linked at runtime (manual or automatic), and every active Main so late-spawned Subs can find one
     private readonly List<Enemy_BossSub> linkedSubs = new List<Enemy_BossSub>();
@@ -168,9 +168,10 @@ public class Enemy_BossMain : Enemy_Boss, IEnemySpawner
         if (stagger != null) stagger.ForceEndStagger();
         endingStaggerForPhase = false;
 
-        SummonMinions(GetPhase().summonsOnPhaseStart);
-        ReleaseSubs();
-        PhaseChanged?.Invoke(currentPhase);
+        // EDIT (downed-wave): stay down until the wave is cleared. Gets straight back up if no minions are alive.
+        EnterDowned();
+        SummonMinions(GetPhase().summonsOnDowned);
+        TryReleaseFromDowned();
     }
 
     private void HandleStaggerEnd()
@@ -202,6 +203,38 @@ public class Enemy_BossMain : Enemy_Boss, IEnemySpawner
         }
     }
 
+    // EDIT (downed-wave): holds the boss in place, immune to hits, until the wave is cleared
+private void EnterDowned()
+{
+    if (IsDying || IsDowned) return;
+    if (debugMode) Debug.Log($"[{this}] Downed.");
+
+    CancelCurrentAttack();
+    behaviourState = BehaviourState.Downed;
+
+    if (stagger != null)
+    {
+        stagger.SetImmune(true);
+        // covers alwaysShowAll, which re-shows weakpoints when the cycle resets
+        if (stagger.weakPointManager != null) stagger.weakPointManager.EndSequence();
+    }
+}
+
+    // EDIT (downed-wave): gets back up once no minions are left alive, then starts the new phase
+    private void TryReleaseFromDowned()
+    {
+        if (!IsDowned || IsDying) return;
+        activeSummons.RemoveAll(m => m == null);
+        if (activeSummons.Count > 0) return;
+
+        if (debugMode) Debug.Log($"[{this}] Wave cleared, getting back up.");
+        if (stagger != null) stagger.SetImmune(false);
+        behaviourState = BehaviourState.Idling;
+
+        ReleaseSubs();
+        PhaseChanged?.Invoke(currentPhase);
+    }
+
 
     // Death
     public override void Die()
@@ -220,57 +253,29 @@ public class Enemy_BossMain : Enemy_Boss, IEnemySpawner
 
 
     // Minions
-    private List<Enemy> activeSummons;
     private void SummonMinions(List<Enemy> wave)
     {
+        if (wave == null || wave.Count == 0) return;
+        activeSummons.RemoveAll(m => m == null);
+
         foreach (Enemy enemy in wave)
         {
-            // check summons
-            if (enemy == null) return;
-            if (activeSummons.Count >= maxActiveMinions) return;
-            // summon the demon
-            Enemy summonedEnemy = Instantiate(enemy, GetMinionSpawnPoint(), Quaternion.identity);
-            Debug.LogWarning($"Summoned ({summonedEnemy}) from ({enemy}.{wave})");
-            // track it
-            activeSummons.Add(summonedEnemy);
-            summonedEnemy.SetOwnerSpawner(this);
+            if (enemy == null) continue;
+
+            // EDIT (minion-cap): 0 = no cap
+            if (maxActiveMinions > 0 && activeSummons.Count >= maxActiveMinions)
+            {
+                if (debugMode) Debug.Log($"[{this}] Minion cap ({maxActiveMinions}) reached, rest of wave skipped.");
+                break;
+            }
+
+            Enemy summoned = Instantiate(enemy, GetMinionSpawnPoint(), Quaternion.identity);
+            summoned.SetOwnerSpawner(this);
+            activeSummons.Add(summoned);
+            if (debugMode) Debug.Log($"[{this}] Summoned {summoned.name}.");
         }
 
-
-        // // EDIT (minion-cap): clamp to the room left under the cap
-        // if (maxActiveMinions > 0)
-        // {
-        //     minions.RemoveAll(m => m == null);
-        //     int room = Mathf.Max(0, maxActiveMinions - minions.Count);
-        //     if (debugMode && enemy.Length > room) Debug.Log($"[{this}] Minion cap reached, summoning {room} of {enemy}.");
-        //     enemy = Mathf.Min(enemy, room);
-        // }
-
-        // if (wave <= 0) return;
-        // if (minionPrefab == null)
-        // {
-        //     Debug.LogWarning($"[{this}] Missing minion prefab!", gameObject);
-        //     return;
-        // }
-
-        // if (debugMode) Debug.Log($"[{this}] Summoning {wave} minions.");
-
-        // for (int i = 0; i < wave; i++)
-        // {
-        //     GameObject spawned = Instantiate(minionPrefab, GetMinionSpawnPoint(), Quaternion.identity);
-        //     Enemy minion = spawned.GetComponent<Enemy>();
-        //     if (minion == null)
-        //     {
-        //         Debug.LogWarning($"[{this}] Minion prefab {minionPrefab.name} is missing an Enemy component.", gameObject);
-        //         continue;
-        //     }
-
-        //     minion.SetOwnerSpawner(this);
-        //     minions.Add(minion);
-        // }
-
         #if UNITY_EDITOR
-        // _livingMinions = minions.Count;
         _livingMinions = activeSummons.Count;
         #endif
     }
@@ -310,6 +315,9 @@ public class Enemy_BossMain : Enemy_Boss, IEnemySpawner
         #if UNITY_EDITOR
         _livingMinions = activeSummons.Count;
         #endif
+
+        // EDIT (downed-wave): last minion dead, boss gets back up
+        TryReleaseFromDowned();
     }
 
 
