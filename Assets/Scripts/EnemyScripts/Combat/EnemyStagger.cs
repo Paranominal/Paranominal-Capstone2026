@@ -87,7 +87,7 @@ public class EnemyStagger : MonoBehaviour, IDamageable
     private static readonly int FillUVRectID = Shader.PropertyToID("_FillUVRect");
 
     // hide stagger bar in Awake and create a material instance so each enemy is independent
-    private void Awake()
+    private void Start()
     {
         // resolve bar references if not assigned
         if (staggerBarFill == null)

@@ -206,6 +206,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3313515019055507871, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.457
+      objectReference: {fileID: 0}
+    - target: {fileID: 3313515019055507871, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.263
+      objectReference: {fileID: 0}
     - target: {fileID: 4197656510424642935, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
       propertyPath: hitsToStagger
       value: 5
@@ -352,15 +360,15 @@ PrefabInstance:
       objectReference: {fileID: 6396430378738197214}
     - target: {fileID: 7877911681636366762, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -24.582977
+      value: -25.275805
       objectReference: {fileID: 0}
     - target: {fileID: 7877911681636366762, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.502643
+      value: 4.8309307
       objectReference: {fileID: 0}
     - target: {fileID: 7877911681636366762, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -39.491707
+      value: -46.7542
       objectReference: {fileID: 0}
     - target: {fileID: 7877911681636366762, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
       propertyPath: m_LocalRotation.w
@@ -418,6 +426,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4319851042834395581, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
       insertIndex: 5
       addedObject: {fileID: 8083996310900327802}
+    - targetCorrespondingSourceObject: {fileID: 4319851042834395581, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
+      insertIndex: 6
+      addedObject: {fileID: 6302366619052091693}
   m_SourcePrefab: {fileID: 100100000, guid: e6b7582aaada18844bb669147bbf3d41, type: 3}
 --- !u!212 &1155496635483724281 stripped
 SpriteRenderer:
@@ -543,15 +554,6 @@ MonoBehaviour:
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
-    summonsOnStaggerRecovery:
-    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
-    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
-  - allowedAttacks:
-    - {fileID: 5509403869495109652}
-    summonsOnDowned:
-    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
-    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
-    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     summonsOnStaggerRecovery:
@@ -560,19 +562,34 @@ MonoBehaviour:
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
   - allowedAttacks:
     - {fileID: 5509403869495109652}
+    - {fileID: 8083996310900327802}
+    summonsOnDowned:
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+    - {fileID: 2972930064773568882, guid: 77b9b789ec4a6cc47ac4958185846207, type: 3}
+    summonsOnStaggerRecovery:
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+  - allowedAttacks:
+    - {fileID: 8083996310900327802}
+    - {fileID: 5509403869495109652}
+    - {fileID: 6302366619052091693}
     summonsOnDowned:
     - {fileID: 2972930064773568882, guid: 77b9b789ec4a6cc47ac4958185846207, type: 3}
     - {fileID: 2972930064773568882, guid: 77b9b789ec4a6cc47ac4958185846207, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
+    - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     summonsOnStaggerRecovery:
-    - {fileID: 2972930064773568882, guid: 77b9b789ec4a6cc47ac4958185846207, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
     - {fileID: 4376042895188897236, guid: dfb1a81b04ff29d4eba5610f3c35899b, type: 3}
-  minionSpawnRadius: 6
-  minionSpawnHeight: 2
+  minionSpawnRadius: 13
+  minionSpawnHeight: -0.28
   minionBlockingLayers:
     serializedVersion: 2
     m_Bits: 1200192
@@ -593,12 +610,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack_RangedMulti
   minRange: 0
-  attackRange: 30
+  attackRange: 50
   cooldownTime: 3
   windupIndicator: {fileID: 1155496635483724281}
   moveWhileWindingUp: 0
   projectilePrefabs:
   - {fileID: 5456187121983439695, guid: 149546affb6a6e94ab12ce1b5afe0c2f, type: 3}
+  - {fileID: 5456187121983439695, guid: 149546affb6a6e94ab12ce1b5afe0c2f, type: 3}
+  - {fileID: 5456187121983439695, guid: 149546affb6a6e94ab12ce1b5afe0c2f, type: 3}
+  selectionMode: 1
+  launchPoint: {fileID: 5214386790153274318}
+  targetHeightOffset: 0
+  windupDuration: 0.5
+  timeBetweenShots: 0.2
+  recoveryDuration: 0.5
+  trackingTurnSpeed: 180
+  debugMode: 0
+--- !u!114 &6302366619052091693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7128168046957799310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 505a6e4827f53fd419dad2158e9e36b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack_RangedMulti
+  minRange: 0
+  attackRange: 30
+  cooldownTime: 3
+  windupIndicator: {fileID: 1155496635483724281}
+  moveWhileWindingUp: 0
+  projectilePrefabs:
+  - {fileID: 5456187121983439695, guid: 74b7761999a2acd49b5f3cbd5d070197, type: 3}
   selectionMode: 1
   launchPoint: {fileID: 5214386790153274318}
   targetHeightOffset: 0

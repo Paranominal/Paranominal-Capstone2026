@@ -476,8 +476,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroundMovement
   chaseEnabled: 1
   strafeRadius: 5
-  minChaseSpeed: 2
-  maxChaseSpeed: 6
+  minChaseSpeed: 5
+  maxChaseSpeed: 8
   chaseSpeedRampDistance: 10
   chaseEasing: 0.5
   onlyChaseIfAttackReady: 1
@@ -542,6 +542,16 @@ MonoBehaviour:
   weakPointManager: {fileID: 1073755120511419540}
   hitsToStagger: 1
   immuneToBullets: 0
+  hasShield: 0
+  shield: {fileID: 0}
+  doShieldOutline: 1
+  doEnemyOutline: 0
+  enemySpriteFX: {fileID: 0}
+  shieldOutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  enemyOutlineColor: {r: 1, g: 1, b: 1, a: 1}
+  doShieldBreak: 0
+  shieldRenderer: {fileID: 0}
+  shieldShatter: {fileID: 0}
   stunOnWindup: 0
   staggerResistance: 0.5
   staggerTime: 3.5

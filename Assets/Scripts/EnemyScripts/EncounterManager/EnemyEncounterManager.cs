@@ -42,6 +42,9 @@ public class EnemyEncounterManager : MonoBehaviour, IEnemySpawner
     [Tooltip("Seconds to wait after the player enters the room before the first wave spawns.")]
     [SerializeField] private float initialSpawnDelay = 0f;
 
+    [SerializeField] private ProgressTrigger progressCheck;
+    [SerializeField] private List<EnemySpawnPoint> progressLockedSpawnpoints = new List<EnemySpawnPoint>();
+
     // --- Standard Mode ---
     [Header("Standard Mode - Spawn Points")]
     [SerializeField] private List<EnemySpawnPoint> spawnPoints = new List<EnemySpawnPoint>();
@@ -113,6 +116,8 @@ public class EnemyEncounterManager : MonoBehaviour, IEnemySpawner
         }
 
         currentWave = encounterMode == EncounterMode.Arena ? startingWave - 1 : 0;
+
+        if (progressCheck) progressCheck.ProgressTriggerReached += ResetEncounter;
     }
 
     // Removes any destroyed enemy references that still remain in the live list.
@@ -323,6 +328,9 @@ public class EnemyEncounterManager : MonoBehaviour, IEnemySpawner
     {
         for (int i = 0; i < spawnPoints.Count; i++)
         {
+            //check if progress trigger has been reached or not.
+            if (progressLockedSpawnpoints.Contains(spawnPoints[i]) && !progressCheck.HasBeenReached) continue;
+
             EnemySpawnPoint spawnPoint = spawnPoints[i];
 
             if (spawnPoint == null)
