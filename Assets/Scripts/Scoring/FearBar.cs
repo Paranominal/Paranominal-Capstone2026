@@ -25,7 +25,7 @@ public class FearBar : MonoBehaviour
     public enum FearRank { Healthy, Fine, Critical, Doomed }
     public FearRank CurrentRank { get; private set; } = FearRank.Healthy;
 
-    public event System.Action<FearRank> OnFearChanged;
+    public event System.Action<FearRank, float> OnFearChanged;
     public event System.Action OnFearMaxed;
 
     private bool isMaxed = false;
@@ -91,10 +91,10 @@ public class FearBar : MonoBehaviour
             OnFearMaxed?.Invoke();
         }
 
-        EvaluateRank();
+        EvaluateRank(amount);
     }
 
-    private void EvaluateRank()
+    private void EvaluateRank(float change = 0f)
     {
         FearRank newRank = fearLevel switch // check this bad boy out
         {
@@ -109,7 +109,7 @@ public class FearBar : MonoBehaviour
             CurrentRank = newRank;
         }
 
-        OnFearChanged?.Invoke(CurrentRank); // event for fearbarUI & spiritbar to update, happens every time player takes damage
+        OnFearChanged?.Invoke(CurrentRank, change); // event for fearbarUI & spiritbar to update, happens every time player takes damage
     }
 
     private void HandleShotResolved(ShotResult result)

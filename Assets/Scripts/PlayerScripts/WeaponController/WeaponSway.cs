@@ -97,8 +97,8 @@ public class WeaponSway : MonoBehaviour
             // Both are multiplied by moveAmount so bob naturally fades to zero when stationary
             // EDIT (graphics-settings): zeroed while View Bobbing is off.
             float bobScale = BobOn ? moveAmount : 0f;
-            float bobY = Mathf.Sin(Time.time * bobFrequency) * bobAmplitude * bobScale;
-            float bobX = Mathf.Cos(Time.time * bobFrequency * 0.5f) * (bobAmplitude * 0.5f) * bobScale;
+            float bobY = Mathf.Sin(Time.unscaledTime * bobFrequency) * bobAmplitude * bobScale;
+            float bobX = Mathf.Cos(Time.unscaledTime * bobFrequency * 0.5f) * (bobAmplitude * 0.5f) * bobScale;
 
             // set desired local position from baseline + bob + directional offset
             Vector3 targetLocalPosition = initialLocalPosition + new Vector3(bobX, bobY, 0f) + movementOffset;
@@ -107,14 +107,14 @@ public class WeaponSway : MonoBehaviour
 
             // smoothly interpolate toward target transforms to avoid jitter and abrupt snapping
             // Slerp is used for rotation (better for orientations), Lerp for position
-            transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, smooth * Time.deltaTime);
-            transform.localPosition = Vector3.Lerp(transform.localPosition, targetLocalPosition, bobSmoothing * Time.deltaTime);
+            transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, smooth * Time.unscaledDeltaTime);
+            transform.localPosition = Vector3.Lerp(transform.localPosition, targetLocalPosition, bobSmoothing * Time.unscaledDeltaTime);
         }
         // EDIT (graphics-settings): ease back to rest when both parts are turned off.
         else if (!SwayOn && !BobOn)
         {
-            transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.identity, smooth * Time.deltaTime);
-            transform.localPosition = Vector3.Lerp(transform.localPosition, initialLocalPosition, bobSmoothing * Time.deltaTime);
+            transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.identity, smooth * Time.unscaledDeltaTime);
+            transform.localPosition = Vector3.Lerp(transform.localPosition, initialLocalPosition, bobSmoothing * Time.unscaledDeltaTime);
         }
     }
 

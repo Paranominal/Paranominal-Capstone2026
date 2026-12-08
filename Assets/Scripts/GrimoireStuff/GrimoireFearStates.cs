@@ -26,7 +26,7 @@ public class GrimoireFearStates : MonoBehaviour
         fearBar.OnFearChanged += HandleFearChanged;
     }
 
-    private void HandleFearChanged(FearBar.FearRank rank)
+    private void HandleFearChanged(FearBar.FearRank rank, float change)
     {
         if (debugMode) Debug.Log("fearLevel updated to: " + rank);
         if (debugMode) Debug.Log("Grimoire texture is now set to: " + grimoireMaterial.mainTexture);
