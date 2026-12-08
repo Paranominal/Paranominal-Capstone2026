@@ -25,7 +25,7 @@ public class FearBar : MonoBehaviour
     public enum FearRank { Healthy, Fine, Critical, Doomed }
     public FearRank CurrentRank { get; private set; } = FearRank.Healthy;
 
-    public event System.Action<FearRank, float> OnFearChanged;
+    public event System.Action<FearRank, float, DamageInfo> OnFearChanged;
     public event System.Action OnFearMaxed;
 
     private bool isMaxed = false;
@@ -63,9 +63,9 @@ public class FearBar : MonoBehaviour
         ModifyFear(fearDamage);
     }
 
-    public void TakeDamage(float amount) // overflow called by attacks with their own defined damage values
+    public void TakeDamage(DamageInfo info) // overflow called by attacks with their own defined damage values
     {
-        ModifyFear(amount);
+        ModifyFear(info.amount, info);
     }
 
     public void HealFear(float amount) // convenience wrapper for external callers, like spirit had
@@ -78,7 +78,7 @@ public class FearBar : MonoBehaviour
         ModifyFear(amount);
     }
 
-    public void ModifyFear(float amount) // positive increases fear (worsens), negative decreases (improves)
+    public void ModifyFear(float amount, DamageInfo info = new DamageInfo()) // positive increases fear (worsens), negative decreases (improves)
     {
         if (isMaxed) return;
 
@@ -91,10 +91,10 @@ public class FearBar : MonoBehaviour
             OnFearMaxed?.Invoke();
         }
 
-        EvaluateRank(amount);
+        EvaluateRank(amount, info);
     }
 
-    private void EvaluateRank(float change = 0f)
+    private void EvaluateRank(float change = 0f, DamageInfo info = new DamageInfo())
     {
         FearRank newRank = fearLevel switch // check this bad boy out
         {
@@ -109,7 +109,7 @@ public class FearBar : MonoBehaviour
             CurrentRank = newRank;
         }
 
-        OnFearChanged?.Invoke(CurrentRank, change); // event for fearbarUI & spiritbar to update, happens every time player takes damage
+        OnFearChanged?.Invoke(CurrentRank, change, info); // event for fearbarUI & spiritbar to update, happens every time player takes damage
     }
 
     private void HandleShotResolved(ShotResult result)

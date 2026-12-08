@@ -47,7 +47,7 @@ public class FearEffectsManager : MonoBehaviour
         audioEffects?.UpdateIntensity(normalizedFear, isInEncounter);
     }
 
-    private void OnRankChanged(FearBar.FearRank rank, float change)
+    private void OnRankChanged(FearBar.FearRank rank, float change, DamageInfo info)
     {
         postProcessEffects?.OnRankChanged(rank);
         audioEffects?.OnRankChanged(rank);

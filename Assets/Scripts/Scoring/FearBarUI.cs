@@ -34,7 +34,7 @@ public class FearBarUI : MonoBehaviour
         }
     }
 
-    private void HandleFearChanged(FearBar.FearRank rank, float change)
+    private void HandleFearChanged(FearBar.FearRank rank, float change, DamageInfo info = new DamageInfo())
     {
         // SetBarWidth(fearBar.FearLevel / fearBar.MaxFear);
         SetBarWidth(1- (fearBar.FearLevel / fearBar.MaxFear));

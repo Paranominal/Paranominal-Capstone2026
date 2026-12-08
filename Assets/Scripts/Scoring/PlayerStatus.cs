@@ -48,7 +48,8 @@ public class PlayerStatus : MonoBehaviour, IDamageable
 
         if (isInvincible)
             return;
-        fearBar.TakeDamage(info.amount);
+        fearBar.TakeDamage(info);
+        Debug.Log($"[{this}] Took damage from (source:{info.source} dmg:[{info.amount}, pos:{info.hitPoint}], dir:[{info.hitDirection}] )");
         CameraEffects.Instance?.Shake(info.amount * screenShakeIntensity);
 
         AudioManager.PlaySound(hurtImpactSound, hurtSource, true);
