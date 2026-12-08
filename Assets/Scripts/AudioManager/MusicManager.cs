@@ -18,6 +18,7 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private List<AudioSource> tracks;
     [SerializeField] private Toggle muteToggle;
     [SerializeField] private bool muted;
+    public bool Muted => muted;
 
     // pool of all audio loaded to memory, for cleanup later
     // private List<AudioClip> loadedMusic;
