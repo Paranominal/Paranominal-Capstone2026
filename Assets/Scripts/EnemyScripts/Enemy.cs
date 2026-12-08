@@ -772,6 +772,8 @@ public class Enemy : MonoBehaviour
             trigger = "chase";
         else if (behaviourState == BehaviourState.Spawning)
             trigger = "spawn";
+        else if (behaviourState == BehaviourState.Dying)
+            trigger = "die";
         else if (behaviourState == BehaviourState.Stunned)
             trigger = "stun";
         // EDIT (boss): Downed animation (Animator needs a "downed" trigger)
